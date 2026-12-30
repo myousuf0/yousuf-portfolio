@@ -1,0 +1,27 @@
+# Muhammad Yousuf Siddiqui: portfolio
+
+React, TypeScript, Tailwind CSS, Framer Motion, React Router (Vite).
+
+    npm install
+    npm run dev      # local preview
+    npm run build    # finished site in dist/
+
+## Edit the content
+
+All text, projects, links and phone numbers are in `src/content.ts`.
+
+- **Contact form:** messages go to your Formspree form. Change `formspree` in `src/content.ts` to use another form.
+- **Portrait:** `public/images/portrait.webp` (960 x 1200) and `portrait-520.webp` (520 x 650).
+- **Service photos:** the services page uses drawings. To show a photo instead, put it in `public/images/` and add `photo: 'images/name.webp'` to that service.
+- **Project screenshots:** each project needs `name.webp` and a 720px wide `name-720.webp` in `public/images/`.
+
+## Before you publish
+
+If you move to your own domain, write it in `.env.production` (`VITE_SITE_URL=https://your-domain.com`). Social sharing previews need it.
+
+## Publish
+
+- **Cloudflare:** connected to this repository. Every push to `main` builds and publishes the site. Settings are in `wrangler.jsonc`.
+- **Vercel:** import the repository. `vercel.json` handles page addresses.
+
+Fonts (Anton, Bricolage Grotesque, JetBrains Mono) are included and use the SIL Open Font License.

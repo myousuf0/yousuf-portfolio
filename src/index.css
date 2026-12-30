@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Anton"; src: url("./fonts/anton.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("./fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/jetbrains.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+@theme {
+  --color-indigo: #5546ff;
+  --color-deep: #4233dd;
+  --color-lime: #c0ff0b;
+  --color-navy: #16143a;
+  --color-off: #f4f2ff;
+  --color-lavender: #c9c3ff;
+  --color-pink: #ff7ac8;
+  --color-orange: #ff5a3c;
+  --color-sky: #80e3ff;
+  --color-yellow: #ffd426;
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 36px;
+  --radius-img: 24px;
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html { color-scheme: light; background: var(--color-off); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--color-off); color: var(--color-navy); font-family: var(--font-sans); font-size: 18px; line-height: 1.5; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select { cursor: pointer; }
+  ::selection { background: var(--color-lime); color: var(--color-navy); }
+  /* Two-colour ring, so focus is visible on every background */
+  :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; box-shadow: 0 0 0 7px var(--color-lime); }
+  [id] { scroll-margin-top: 110px; }
+}
+
+@utility display { font-family: var(--font-display); text-transform: uppercase; line-height: 1.04; font-weight: 400; letter-spacing: 0; }
+@utility h-hero { font-size: clamp(52px, min(9vw, 14.2vh), 128px); }
+@utility h-page { font-size: clamp(52px, 9vw, 128px); }
+@utility h-sec { font-size: clamp(40px, 6vw, 84px); }
+@utility wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 20px; @media (min-width: 768px) { padding-inline: 40px; } }
+@utility sec { padding-block: clamp(60px, 8vw, 80px); }
+
+.grid-bg {
+  background-image: linear-gradient(rgb(244 242 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(244 242 255 / 0.07) 1px, transparent 1px);
+  background-size: 50px 40px;
+}
+.ruler {
+  height: 16px;
+  background-image: linear-gradient(90deg, rgb(192 255 11 / 0.75) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(192 255 11 / 0.6) 1px, transparent 1px);
+  background-size: 50px 16px, 10px 6px;
+  background-repeat: repeat-x;
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes float { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(6px); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(34px, 12px); } 65% { transform: translate(-26px, -8px); } }
+@keyframes bob { 0%, 100% { transform: translateY(-8px) rotate(-5deg); } 50% { transform: translateY(8px) rotate(5deg); } }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.spin { animation: spin-slow 22s linear infinite; transform-box: fill-box; transform-origin: center; }
+.float { animation: float 5s ease-in-out infinite; }
+.drift { animation: drift 11s ease-in-out infinite; }
+.bob { animation: bob 5s ease-in-out infinite; }
+.draw { stroke-dasharray: 1; animation: draw 9s ease-in-out infinite; }
+.track { display: flex; width: max-content; animation: slide var(--dur, 50s) linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.wave-move { animation: slide 24s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .draw { stroke-dashoffset: 0; }
+  .orbit-dot { display: none; }
+}

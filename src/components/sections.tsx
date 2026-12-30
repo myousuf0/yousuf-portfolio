@@ -82,11 +82,11 @@ export function Portrait() {
         initial={still ? false : { clipPath: 'inset(100% 0% 0% 0%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: 1.1, ease: EASE }}>
         <Parallax by={14} className="absolute inset-x-0 -inset-y-[18px]">
           <img src={asset(site.portrait)} srcSet={`${asset(site.portrait.replace('.webp', '-520.webp'))} 520w, ${asset(site.portrait)} 960w`} sizes="(min-width:640px) 460px, 90vw"
-            alt="Muhammad Yousuf Siddiqui in a green double-breasted suit" width={960} height={1200} loading="lazy" decoding="async" className="size-full object-cover" />
+            alt="Muhammad Yousuf Siddiqui in a navy double-breasted suit" width={960} height={1200} loading="lazy" decoding="async" className="size-full object-cover" />
         </Parallax>
       </motion.div>
       <Sticker shape="burst" rotate={-8} className="absolute -right-2 -top-4 size-[116px] text-lime sm:-right-8 sm:size-[132px]" textClass="text-[16px] sm:text-[18px]">Hi, I'm<br />Yousuf</Sticker>
-      <p className="absolute bottom-10 left-0 rounded-full bg-navy px-5 py-3 text-[17px] font-bold text-off sm:-left-8">Developer + Founder</p>
+      <p className="absolute bottom-10 left-0 rounded-full border-[3px] border-navy bg-white px-5 py-2.5 text-[17px] font-bold text-navy sm:-left-8">Developer + Founder</p>
     </div>
   )
 }

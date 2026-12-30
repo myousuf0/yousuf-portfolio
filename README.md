@@ -15,13 +15,13 @@ All text, projects, links and phone numbers are in `src/content.ts`.
 - **Service photos:** the services page uses drawings. To show a photo instead, put it in `public/images/` and add `photo: 'images/name.webp'` to that service.
 - **Project screenshots:** each project needs `name.webp` and a 720px wide `name-720.webp` in `public/images/`.
 
-## Before you publish
+## Your own domain
 
 If you move to your own domain, write it in `.env.production` (`VITE_SITE_URL=https://your-domain.com`). Social sharing previews need it.
 
 ## Publish
 
-- **Cloudflare:** connected to this repository. Every push to `main` builds and publishes the site. Settings are in `wrangler.jsonc`.
+- **Cloudflare:** live at https://yousuf-portfolio.myswork14.workers.dev. To update it, run `npm run build`, then `npx wrangler deploy`. Settings are in `wrangler.jsonc`.
 - **Vercel:** import the repository. `vercel.json` handles page addresses.
 
 Fonts (Anton, Bricolage Grotesque, JetBrains Mono) are included and use the SIL Open Font License.

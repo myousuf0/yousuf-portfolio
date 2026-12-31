@@ -1,12 +1,14 @@
-import { about, projects, services, site, stats } from '../content'
+import { about, projects, site, stats } from '../content'
 import Hero from '../components/Hero'
-import ProjectCard, { MiniLinks } from '../components/ProjectCard'
+import { MiniLinks } from '../components/ProjectCard'
+import WorkStack from '../components/WorkStack'
+import Expertise from '../components/Expertise'
 import { Link } from 'react-router-dom'
 import { Shot } from '../components/Art'
 import { FillText } from '../components/motion'
-import { Icon, Shape, paths } from '../components/shapes'
+import { Icon, paths } from '../components/shapes'
 import { CountUp, Cta, Experience, Founder, Portrait, SkillsBand } from '../components/sections'
-import { Button, Label, Rise, Wave, Words, tone, usePage } from '../components/ui'
+import { Button, Label, Rise, Wave, Words, usePage } from '../components/ui'
 
 const badges = [
   { c: 'text-pink', r: -7, icon: 'cursor' }, { c: 'text-lime', r: 5, icon: 'code' }, { c: 'text-orange', r: 0, icon: 'bars' },
@@ -28,9 +30,7 @@ export default function Home() {
             <Button to="/work" variant="navy">View All Work</Button>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.slice(0, 6).map((p, i) => <Rise key={p.slug} delay={(i % 2) * 0.08} className="h-full"><ProjectCard p={p} n={i + 1} /></Rise>)}
-        </div>
+        <WorkStack items={projects.slice(0, 6)} />
       </section>
 
       <section className="wrap sec">
@@ -39,7 +39,7 @@ export default function Home() {
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {projects.slice(6).map((p, i) => (
             <Rise key={p.slug} delay={i * 0.07} className="h-full">
-              <article className="group/card relative flex h-full flex-col rounded-card bg-white p-4">
+              <article data-tag="Open" className="group/card relative flex h-full flex-col rounded-card bg-white p-4">
                 <Shot project={p} sizes="(min-width:1280px) 300px, (min-width:640px) 45vw, 90vw" />
                 <div className="flex grow flex-col px-2 pb-2 pt-5">
                   <h3 className="text-[24px] font-bold leading-tight tracking-tight"><Link to={`/work/${p.slug}`} className="after:absolute after:inset-0 after:rounded-card">{p.name}</Link></h3>
@@ -89,18 +89,7 @@ export default function Home() {
         <div className="wrap">
           <Label light className="justify-center">Expertise</Label>
           <Words className="h-sec text-center" parts="What I do" />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
-              <Rise key={s.title} delay={(i % 3) * 0.08} className="h-full">
-                <div className={`flex h-full min-h-[390px] flex-col rounded-card p-8 transition-transform duration-500 ease-soft hover:-translate-y-2 hover:-rotate-1 ${tone[s.color]}`}>
-                  <p className="font-mono text-[15px] font-semibold">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-3 text-[clamp(28px,2.5vw,34px)] font-bold leading-[1.1] tracking-tight">{s.title}</h3>
-                  <p className="mt-3 max-w-[320px]">{s.text}</p>
-                  <Shape name={s.shape} className={`spin mt-auto size-[140px] self-end ${s.color === 'navy' ? 'text-off' : i % 2 ? 'text-white' : 'text-navy'}`} />
-                </div>
-              </Rise>
-            ))}
-          </div>
+          <Expertise />
         </div>
       </section>
       <SkillsBand />

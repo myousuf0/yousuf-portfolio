@@ -11,9 +11,9 @@ export const asset = (p: string) => (/^https?:/.test(p) ? p : import.meta.env.BA
 /** Background + text colour for every card colour. */
 export const tone: Record<Tone, string> = {
   lime: 'bg-lime text-navy', indigo: 'bg-indigo text-off', sky: 'bg-sky text-navy', pink: 'bg-pink text-navy',
-  orange: 'bg-orange text-navy', yellow: 'bg-yellow text-navy', navy: 'bg-navy text-off', white: 'bg-white text-navy',
+  orange: 'bg-orange text-navy', yellow: 'bg-yellow text-navy', navy: 'bg-navy text-off', white: 'bg-white text-navy', hay: 'bg-[#050805] text-off',
 }
-export const isDark = (t: Tone) => t === 'indigo' || t === 'navy'
+export const isDark = (t: Tone) => t === 'indigo' || t === 'navy' || t === 'hay'
 
 export function SmartLink({ to, children, ...p }: { to: string; className?: string; children: ReactNode; 'aria-label'?: string; onClick?: () => void }) {
   if (/^(mailto|tel):/.test(to)) return <a href={to} {...p}>{children}</a>

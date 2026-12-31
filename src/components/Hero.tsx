@@ -9,12 +9,21 @@ const Pill = ({ className = '' }) => (
   <div className={`float ${className}`} style={{ animationDelay: '-2s' }}><span className="block -rotate-[13deg] whitespace-nowrap rounded-full bg-lime px-5 py-2.5 text-[17px] font-bold text-navy">Open for projects</span></div>
 )
 
+/** A sticker that pops in, can be picked up with the mouse and springs back. */
+function Pick({ delay, className, children }: { delay: number; className: string; children: React.ReactNode }) {
+  const still = useReducedMotion()
+  return (
+    <motion.div className={`pointer-events-auto absolute cursor-grab active:cursor-grabbing ${className}`} drag={!still} dragSnapToOrigin dragElastic={0.6} dragTransition={{ bounceStiffness: 260, bounceDamping: 14 }}
+      initial={still ? false : { scale: 0, rotate: -50 }} animate={{ scale: 1, rotate: 0 }} whileHover={still ? undefined : { scale: 1.07 }} whileDrag={{ scale: 1.15 }} transition={{ type: 'spring', stiffness: 220, damping: 15, delay }}>{children}</motion.div>
+  )
+}
+
 /** Sticker layer: depth decides how far it shifts with the mouse and with scrolling. */
 function Layer({ depth, mx, my, children }: { depth: number; mx: MotionValue<number>; my: MotionValue<number>; children: React.ReactNode }) {
   const { scrollY } = useScroll()
   const x = useTransform(mx, (v) => v * depth)
   const y = useTransform([my, scrollY], ([m, s]: number[]) => m * depth - Math.min(s, 1000) * depth * 0.006)
-  return <motion.div className="absolute inset-0" style={{ x, y }}>{children}</motion.div>
+  return <motion.div className="pointer-events-none absolute inset-0" style={{ x, y }}>{children}</motion.div>
 }
 
 export default function Hero() {
@@ -47,13 +56,13 @@ export default function Hero() {
             </div>
           </div>
           <div className="hidden lg:block" aria-hidden="true">
-            <Layer depth={22} mx={mx} my={my}><Sticker shape="burst" rotate={-10} className="absolute left-[4%] top-[4%] size-[clamp(110px,10vw,146px)] text-pink" textClass="text-[16px] xl:text-[18px]">4+ years</Sticker></Layer>
-            <Layer depth={34} mx={mx} my={my}><Sticker shape="blob" rotate={12} className="absolute right-[3.5%] top-[3%] size-[clamp(116px,10.4vw,150px)] text-orange" textClass="text-[16px]">Founder,<br />The HAY<br />Solutions</Sticker></Layer>
-            <Layer depth={14} mx={mx} my={my}><Pill className="absolute right-[17%] -top-9 xl:-top-3 xl:right-[19%]" /></Layer>
-            <Layer depth={28} mx={mx} my={my}><Sticker shape="scallop" rotate={5} className="absolute bottom-[46px] left-[5%] size-[clamp(112px,9.6vw,140px)] text-white" textClass="text-[15px] xl:text-[17px]">95+<br />Lighthouse</Sticker></Layer>
-            <Layer depth={40} mx={mx} my={my}><Sticker shape="circle" rotate={6} className="absolute bottom-[52px] right-[5.5%] size-[clamp(100px,8.6vw,122px)] text-sky" textClass="text-[18px]">Web +<br />apps</Sticker></Layer>
+            <Layer depth={22} mx={mx} my={my}><Pick delay={0.6} className="left-[4%] top-[4%]"><Sticker shape="burst" rotate={-10} className="size-[clamp(110px,10vw,146px)] text-pink" textClass="text-[16px] xl:text-[18px]">4+ years</Sticker></Pick></Layer>
+            <Layer depth={34} mx={mx} my={my}><Pick delay={0.7} className="right-[3.5%] top-[3%]"><Sticker shape="blob" rotate={12} className="size-[clamp(116px,10.4vw,150px)] text-orange" textClass="text-[16px]">Founder,<br />The HAY<br />Solutions</Sticker></Pick></Layer>
+            <Layer depth={14} mx={mx} my={my}><Pick delay={1} className="right-[17%] -top-9 xl:-top-3 xl:right-[19%]"><Pill /></Pick></Layer>
+            <Layer depth={28} mx={mx} my={my}><Pick delay={0.8} className="bottom-[46px] left-[5%]"><Sticker shape="scallop" rotate={5} className="size-[clamp(112px,9.6vw,140px)] text-white" textClass="text-[15px] xl:text-[17px]">95+<br />Lighthouse</Sticker></Pick></Layer>
+            <Layer depth={40} mx={mx} my={my}><Pick delay={0.9} className="bottom-[52px] right-[5.5%]"><Sticker shape="circle" rotate={6} className="size-[clamp(100px,8.6vw,122px)] text-sky" textClass="text-[18px]">Web +<br />apps</Sticker></Pick></Layer>
           </div>
-          <div className="relative flex flex-col items-center text-center">
+          <div className="pointer-events-none relative flex flex-col items-center text-center *:pointer-events-auto">
             <Words as="h1" immediate className="h-hero" parts={[{ t: 'I build websites', br: true }, { t: '& web apps that', br: true }, { t: 'move brands forward.', lime: true, br: true }]} />
             <p className="mt-7 max-w-[660px] text-[18px] lg:max-w-[600px] xl:max-w-[680px] xl:text-[20px]">
               I'm Muhammad Yousuf Siddiqui, a full-stack web developer and the founder of <SmartLink to={agency.url} className="font-bold underline decoration-lime decoration-2 underline-offset-4 hover:text-lime">The HAY Solutions</SmartLink>. I build fast websites, online stores and custom portals for clients worldwide.

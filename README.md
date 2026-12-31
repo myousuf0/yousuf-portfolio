@@ -13,6 +13,7 @@ All text, projects, links and phone numbers are in `src/content.ts`.
 - **Contact form:** messages go to your Formspree form. Change `formspree` in `src/content.ts` to use another form.
 - **Portrait:** `public/images/portrait.webp` (960 x 1200) and `portrait-520.webp` (520 x 650).
 - **Service photos:** the services page uses drawings. To show a photo instead, put it in `public/images/` and add `photo: 'images/name.webp'` to that service.
+- **Project films and long pictures:** `film` plays a silent film from `public/films/`; `tall: true` uses `name-tall.webp` (900px wide, the whole page).
 - **Project screenshots:** each project needs `name.webp` and a 720px wide `name-720.webp` in `public/images/`.
 
 ## Your own domain

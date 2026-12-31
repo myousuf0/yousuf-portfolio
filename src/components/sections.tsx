@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { agency, certificate, experience, projects, site, skills } from '../content'
 import { Arrow, Shape, Sticker } from './shapes'
 import { Grow, Parallax } from './motion'
-import { Shot } from './Art'
+import { Phone } from './Window'
 import { Button, EASE, Label, Marquee, Rise, SmartLink, Words, asset } from './ui'
 
 /** Closed path of a tilted ellipse, so a dot can travel along it. */
@@ -43,27 +43,34 @@ export function Cta() {
   )
 }
 
+const LEAF = ['M7 32C7 20 19 4 19 4C19 4 9 15 16 27C12.5 29.5 9 32 7 32Z', 'M19 37C19 37 36 28 35 13C34 7 22 3 19 3C19 3 31 14 22 29C21 31.5 19.5 34.5 19 37Z']
 export function Founder() {
   const hay = projects.find((p) => p.slug === 'the-hay-solutions')!
+  const ref = useRef<HTMLDivElement>(null)
+  const still = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'center 45%'] })
+  const left = useTransform(scrollYProgress, [0, 1], still ? ['0%', '0%'] : ['12%', '-7%']), right = useTransform(scrollYProgress, [0, 1], still ? ['0%', '0%'] : ['-12%', '7%'])
+  const y = useTransform(scrollYProgress, [0, 1], still ? [0, 0] : [140, 0])
   return (
     <section className="wrap sec">
       <Grow>
-        <div className="grid grid-cols-1 items-center gap-10 rounded-card bg-navy p-6 text-off sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:p-14">
+        <div ref={ref} className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-card bg-[#050805] p-6 text-off sm:p-10 lg:min-h-[680px] lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:p-16">
           <div>
-            <Label light>Founder</Label>
+            <p className="mb-5 flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.12em]"><svg viewBox="4 1 34 38" className="size-6" fill="#6EE73A" aria-hidden="true">{LEAF.map((d) => <path key={d} d={d} />)}</svg>Founder</p>
             <Words className="h-sec" parts={agency.name} />
-            <p className="mt-6 max-w-[480px] text-[20px]">{agency.text}</p>
-            <Button to={agency.url} className="mt-8">Visit The HAY Solutions</Button>
+            <p className="mt-5 max-w-[460px] text-[20px]">{agency.text}</p>
+            <ul className="mt-7 max-w-[520px] border-t border-off/25">
+              {agency.services.map((t, i) => (
+                <li key={t} className="border-b border-off/25"><Rise delay={i * 0.05}><span className="flex items-center gap-4 py-3 text-[clamp(20px,1.7vw,24px)] font-semibold"><i className="size-2.5 rounded-full bg-[#6EE73A]" aria-hidden="true" />{t}</span></Rise></li>
+              ))}
+            </ul>
+            <Button to={agency.url} className="mt-9">Visit The HAY Solutions</Button>
           </div>
-          <div className="relative mt-6 lg:mt-0">
-            <div className="overflow-hidden rounded-img border-2 border-off/30 bg-deep">
-              <div className="flex items-center gap-2 px-4 py-3" aria-hidden="true">
-                <i className="size-3 rounded-full bg-orange" /><i className="size-3 rounded-full bg-yellow" /><i className="size-3 rounded-full bg-lime" />
-                <span className="ml-3 rounded-full bg-navy px-4 py-1 font-mono text-[13px]">{agency.domain}</span>
-              </div>
-              <Shot project={hay} className="!rounded-none" sizes="(min-width:1024px) 660px, 90vw" />
-            </div>
-            <Sticker shape="burst" rotate={10} className="absolute -right-3 -top-12 size-[104px] text-lime sm:-right-7 sm:size-[132px]" textClass="text-[17px] sm:text-[20px]">Founder</Sticker>
+          <div className="relative grid place-items-center py-4 lg:py-0">
+            <svg viewBox="4 1 34 38" className="absolute inset-1/2 h-[118%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 overflow-visible" fill="#17380c" stroke="#6EE73A" strokeWidth=".12" aria-hidden="true">
+              <motion.path d={LEAF[0]} style={{ x: left }} /><motion.path d={LEAF[1]} style={{ x: right }} />
+            </svg>
+            <motion.div style={{ y }} className="relative w-[min(62%,260px)]"><Phone p={hay} className="w-full rounded-[34px]" /></motion.div>
           </div>
         </div>
       </Grow>

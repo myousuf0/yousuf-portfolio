@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { asset } from './ui'
 import { Unveil } from './motion'
 import type { Project, Service } from '../content'
@@ -60,9 +60,19 @@ function Calendar() {
 
 /** Project picture in a 16:9 frame, aligned to the top. */
 export function Shot({ project, eager = false, sizes = '(min-width:768px) 600px, 92vw', className = '' }: { project: Project; eager?: boolean; sizes?: string; className?: string }) {
+  // The whole page loads when the mouse reaches the card, then scrolls by
+  const box = useRef<HTMLDivElement>(null)
+  const [full, setFull] = useState(false)
+  useEffect(() => {
+    const card = box.current?.closest('.group\\/card')
+    if (!card || !project.tall || !matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return
+    const on = () => setFull(true)
+    card.addEventListener('pointerenter', on, { once: true })
+    return () => card.removeEventListener('pointerenter', on)
+  }, [project.tall])
   return (
-    <Unveil className={`aspect-video overflow-hidden rounded-img bg-navy ${className}`}>
-      <div className="size-full transition-transform duration-700 ease-soft group-hover/card:scale-[1.04]">
+    <Unveil className={`relative aspect-video overflow-hidden rounded-img bg-navy ${className}`}>
+      <div className={`size-full transition-transform duration-700 ease-soft ${project.tall ? '' : 'group-hover/card:scale-[1.04]'}`} style={{ containerType: 'size' }} ref={box}>
         {project.image ? (
           <img
             src={asset(`images/${project.image}.webp`)} srcSet={`${asset(`images/${project.image}-720.webp`)} 720w, ${asset(`images/${project.image}.webp`)} 1373w`}
@@ -70,6 +80,7 @@ export function Shot({ project, eager = false, sizes = '(min-width:768px) 600px,
             alt={`Screenshot of the ${project.name} website`} className="size-full object-cover object-top"
           />
         ) : project.cover === 'pipeline' ? <Pipeline /> : <Calendar />}
+        {full && <img src={asset(`images/${project.image}-tall.webp`)} alt="" draggable={false} className="page-run absolute inset-x-0 top-0 h-auto w-full" />}
       </div>
     </Unveil>
   )

@@ -1,9 +1,23 @@
 import { Link, useParams } from 'react-router-dom'
-import { projects } from '../content'
-import { Shot } from '../components/Art'
+import { useRef } from 'react'
+import { useScroll } from 'framer-motion'
+import { projects, type Project } from '../content'
+import { Phone, Window } from '../components/Window'
 import { Arrow } from '../components/shapes'
 import { Button, Label, Rise, Words, isDark, tone, usePage, type BtnVariant } from '../components/ui'
 import NotFound from './NotFound'
+
+/** The website in a browser window. It moves through the page while you scroll. */
+function Preview({ p }: { p: Project }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 45%', 'end 35%'] })
+  return (
+    <div ref={ref} className="relative">
+      <Window p={p} q={scrollYProgress} className="w-full" />
+      <Phone p={p} still className="absolute -bottom-10 right-4 w-[22%] max-w-[230px] sm:right-10" />
+    </div>
+  )
+}
 
 export default function ProjectPage() {
   const { slug } = useParams()
@@ -35,7 +49,7 @@ export default function ProjectPage() {
         </div>
       </section>
       <section className="wrap relative -mt-[clamp(70px,18vw,245px)]" aria-label="Preview">
-        <Rise><div className="rounded-card bg-white p-3 sm:p-5"><Shot project={p} eager sizes="(min-width:1360px) 1240px, 92vw" /></div></Rise>
+        <Rise><Preview key={p.slug} p={p} /></Rise>
       </section>
       <section className="wrap sec grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-24">
         <div>

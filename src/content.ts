@@ -3,7 +3,7 @@
 // Text, projects, links, phone numbers and images.
 // ============================================================
 
-export type Tone = 'lime' | 'indigo' | 'sky' | 'pink' | 'orange' | 'yellow' | 'navy' | 'white'
+export type Tone = 'lime' | 'indigo' | 'sky' | 'pink' | 'orange' | 'yellow' | 'navy' | 'white' | 'hay'
 
 export const site = {
   name: 'Muhammad Yousuf Siddiqui',
@@ -30,7 +30,8 @@ export const agency = {
   email: 'info@thehaysolutions.com',
   phone: '+92 339 1262342',
   whatsapp: 'https://wa.me/923391262342',
-  text: 'Alongside my development work, I run The HAY Solutions, a digital agency offering web development, AI services, branding, SEO and digital marketing.',
+  text: 'Alongside my development work, I run a digital agency. These are the five things we do for clients.',
+  services: ['Web development', 'AI services', 'Branding', 'SEO', 'Digital marketing'],
 }
 
 export const nav = [
@@ -53,6 +54,10 @@ export type Project = {
   group: 'client' | 'own'
   tags: Filter[]
   image?: string // file name in public/images, without .webp
+  tall?: boolean // name-tall.webp shows the whole page and scrolls inside the window
+  film?: string // film in public/films, plays instead of the picture
+  phone?: string // small phone next to the window: a picture in public/images
+  phoneFilm?: string
   cover?: 'pipeline' | 'calendar' // drawn cover when there is no live site
   status?: string
   live?: string
@@ -62,53 +67,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'the-hay-solutions', name: 'The HAY Solutions', category: 'Digital Agency',
+    description: 'The website of the agency I founded. I designed it, wrote the code and run it.',
+    tech: ['Founder', 'React', 'WebGL', 'Cloudflare'], color: 'hay', group: 'client', tags: ['Client Work'],
+    image: 'the-hay-solutions', film: 'hay.mp4', phone: 'the-hay-solutions-phone', phoneFilm: 'hay-phone.mp4', live: 'https://thehaysolutions.com',
+  },
+  {
     slug: 'circles-education', name: 'Circles Education', category: 'Education Platform',
     description: 'A learning platform for families, educators and schools.',
     tech: ['Next.js', 'TypeScript', 'Tailwind'], color: 'lime', group: 'client', tags: ['Client Work', 'Apps'],
-    image: 'circles-education', status: 'In development', live: 'https://circleseducation.com/landing',
+    image: 'circles-education', tall: true, status: 'In development', live: 'https://circleseducation.com/landing',
   },
   {
     slug: 'kireva-perfumes', name: 'Kireva Perfumes', category: 'Luxury E-commerce',
     description: 'An online perfume store based in Dubai, in English and Arabic.',
     tech: ['Shopify', 'Liquid'], color: 'indigo', group: 'client', tags: ['Client Work', 'E-commerce'],
-    image: 'kireva-perfumes', live: 'https://kirevaperfumes.com',
+    image: 'kireva-perfumes', tall: true, live: 'https://kirevaperfumes.com',
   },
   {
     slug: 'auryn-travel', name: 'Auryn Travel', category: 'Mobile App',
     description: 'A travel log app that turns trips into a personal world map.',
-    tech: ['React Native', 'iOS'], color: 'sky', group: 'client', tags: ['Client Work', 'Apps'],
-    image: 'auryn-travel', live: 'https://auryn.travel',
+    tech: ['React Native', 'iOS'], color: 'pink', group: 'client', tags: ['Client Work', 'Apps'],
+    image: 'auryn-travel', tall: true, phone: 'auryn-travel-phone', live: 'https://auryn.travel',
     extra: { label: 'App Store', url: 'https://apps.apple.com/us/app/auryn-travel/id6763603305' },
-  },
-  {
-    slug: 'the-hay-solutions', name: 'The HAY Solutions', category: 'Digital Agency',
-    description: 'The website of the agency I founded.',
-    tech: ['Founder', 'Web Development'], color: 'pink', group: 'client', tags: ['Client Work'],
-    image: 'the-hay-solutions', live: 'https://thehaysolutions.com',
   },
   {
     slug: 'nitrobuilder', name: 'NitroBuilder', category: 'WordPress Plugin',
     description: 'A drag and drop page builder with 225+ widgets and a full-screen live editor.',
     tech: ['PHP', 'JavaScript'], color: 'orange', group: 'own', tags: ['My Products', 'WordPress', 'Tools'],
-    image: 'nitrobuilder', live: 'https://nitrobuilder.myswork14.workers.dev', code: 'https://github.com/myousuf0/nitrobuilder',
+    image: 'nitrobuilder', tall: true, live: 'https://nitrobuilder.myswork14.workers.dev', code: 'https://github.com/myousuf0/nitrobuilder',
   },
   {
     slug: 'voicesong-ai', name: 'VoiceSong AI', category: 'AI Audio Tool',
     description: 'Converts the voice in a song, entirely on your own computer.',
     tech: ['Python', 'React'], color: 'yellow', group: 'own', tags: ['My Products', 'Tools'],
-    image: 'voicesong-ai', live: 'https://voicesong-ai.myswork14.workers.dev', code: 'https://github.com/myousuf0/voicesong-ai',
+    image: 'voicesong-ai', tall: true, live: 'https://voicesong-ai.myswork14.workers.dev', code: 'https://github.com/myousuf0/voicesong-ai',
   },
   {
     slug: 'leadfinder', name: 'LeadFinder', category: 'Command-line Tool',
     description: 'Finds a phone number and website for newly registered companies.',
     tech: ['Node.js'], color: 'indigo', group: 'own', tags: ['My Products', 'Tools'],
-    image: 'leadfinder', live: 'https://lead-finder.myswork14.workers.dev', code: 'https://github.com/myousuf0/lead-finder',
+    image: 'leadfinder', tall: true, live: 'https://lead-finder.myswork14.workers.dev', code: 'https://github.com/myousuf0/lead-finder',
   },
   {
     slug: 'asset-grabber', name: 'Asset Grabber', category: 'Chrome Extension',
     description: 'Downloads the files on a web page as one zip.',
     tech: ['JavaScript', 'Manifest V3'], color: 'lime', group: 'own', tags: ['My Products', 'Tools'],
-    image: 'asset-grabber', live: 'https://asset-grabber.myswork14.workers.dev', code: 'https://github.com/myousuf0/asset-grabber',
+    image: 'asset-grabber', tall: true, live: 'https://asset-grabber.myswork14.workers.dev', code: 'https://github.com/myousuf0/asset-grabber',
   },
   {
     slug: 'lead-intelligence-platform', name: 'Lead Intelligence Platform', category: 'Web App',

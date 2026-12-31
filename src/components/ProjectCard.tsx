@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Project } from '../content'
 import { Arrow } from './shapes'
 import { Shot } from './Art'
+import { Film } from './Window'
 import { SmartLink, isDark, tone } from './ui'
 
 export function MiniLinks({ p, className = '' }: { p: Project; className?: string }) {
@@ -21,7 +22,7 @@ export function MiniLinks({ p, className = '' }: { p: Project; className?: strin
 /** Large coloured card. The whole card opens the project page; Live and Code go straight to the real links. */
 export default function ProjectCard({ p, n, as: H = 'h3' }: { p: Project; n: number; as?: 'h2' | 'h3' }) {
   return (
-    <article className={`group/card relative flex h-full flex-col rounded-card p-4 sm:p-5 ${tone[p.color]}`}>
+    <article data-tag="Open" className={`group/card relative flex h-full flex-col rounded-card p-4 sm:p-5 ${tone[p.color]}`}>
       <div className="flex items-center gap-3 px-2 pb-4 pt-1">
         <span className="display text-[40px]">{String(n).padStart(2, '0')}</span>
         <span className="h-[3px] w-7 shrink-0 rounded bg-current" aria-hidden="true" />
@@ -31,7 +32,7 @@ export default function ProjectCard({ p, n, as: H = 'h3' }: { p: Project; n: num
         </span>
       </div>
       <div className="relative">
-        <Shot project={p} />
+        {p.film ? <Film src={p.film} poster={p.image!} label={`Film of the ${p.name} website`} className="aspect-video rounded-img" /> : <Shot project={p} />}
         {p.status && <span className="absolute bottom-3 right-3 rounded-full bg-navy px-3.5 py-1.5 font-mono text-[13px] leading-tight text-lime">{p.status}</span>}
       </div>
       <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-2 pb-2 pt-5">

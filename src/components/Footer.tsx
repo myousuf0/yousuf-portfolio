@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 flex flex-col justify-between gap-2 border-t border-navy pt-6 text-[16px] sm:flex-row sm:items-center">
-          <p>© 2026 {site.name}. All rights reserved.</p>
+          <p>© 2027 {site.name}. All rights reserved.</p>
           <SmartLink to={agency.url} className="inline-flex min-h-11 items-center underline underline-offset-4">Founder of The HAY Solutions</SmartLink>
         </div>
       </div>
